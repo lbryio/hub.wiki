@@ -56,6 +56,11 @@ wget -c https://snapshots.lbry.com/blockchain/lbcd_snapshot_1238238_v0.22.116_20
 sudo chown -R 999:999 .
 ```
 
+## download docker-compose.yml
+
+```
+wget LINK TO DOCKER COMPOSE
+```
 
 ## start lbcd first and let it catch up
 
