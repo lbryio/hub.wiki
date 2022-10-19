@@ -58,9 +58,9 @@ sudo chown -R 999:999 .
 
 ## download docker-compose.yml
 
-```
-wget LINK TO DOCKER COMPOSE
-```
+https://github.com/lbryio/hub/wiki/docker-compose.yml
+
+__remember to remove markdown if downloading directly from that url__
 
 ## start lbcd first and let it catch up
 
