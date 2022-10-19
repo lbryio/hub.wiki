@@ -2,7 +2,7 @@
 
 
 
-##create lbry user
+## create lbry user
 
 ```
 sudo adduser lbry
