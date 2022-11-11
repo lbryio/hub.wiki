@@ -68,7 +68,9 @@ docker compose up -d lbcd
 wait for it to sync fully (how will they know?)
 
 
-## then start scribe and let it sync (takes two days)
+## then start scribe and let it sync
+
+scribe sync takes two days if you sync from scratch, or an hour or two if you use a recent snapshot
 
 ```
 docker compose up -d scribe
