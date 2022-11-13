@@ -1,5 +1,12 @@
 ## create an aws instance (see screenshots for details)
 
+we used X aws instance
+
+reqs
+
+- X cores
+- Y ram
+- 500GB ssd (disk usage 350G as of Nov 13, 2022)
 
 
 ## create lbry user
