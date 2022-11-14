@@ -1,13 +1,8 @@
-## create an aws instance (see screenshots for details)
+## create an aws instance
 
-we used X aws instance
+We recommend a c5.4xlarge instance or equivalent (16 vCPU, 32G RAM, 500GB SSD drive)
 
-reqs
-
-- X cores
-- Y ram
-- 500GB ssd (disk usage 350G as of Nov 13, 2022)
-
+(As a benchmark, on Nov 13, 2022 this setup used 350 gigs of disk space.)
 
 ## create lbry user
 
