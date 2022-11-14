@@ -9,6 +9,41 @@ volumes:
   es01:
 
 services:
+  lbcd:
+    image: lbry/lbcd:latest
+    restart: always
+    network_mode: host
+    command:
+      - "--notls"
+      - "--listen=0.0.0.0:9246"
+      - "--rpclisten=127.0.0.1:9245"
+      - "--rpcuser=lbry"
+      - "--rpcpass=lbry"
+    volumes:
+      - "lbry_lbcd:/root/.lbcd"
+    ports:
+      - "9246:9246"   # p2p
+
+
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.16.0
+    container_name: es01
+    environment:
+      - node.name=es01
+      - discovery.type=single-node
+      - indices.query.bool.max_clause_count=8192
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true -Xms8g -Xmx8g"  # no more than 32, remember to disable swap
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - "es01:/usr/share/elasticsearch/data"
+    ports:
+      - "127.0.0.1:9200:9200"
+
+
   scribe:
     depends_on:
       - lbcd
@@ -19,12 +54,14 @@ services:
       - "lbry_rocksdb:/database"
     environment:
       - HUB_COMMAND=scribe
-        #      - SNAPSHOT_URL=https://snapshots.lbry.com/hub/lbry-rocksdb.zip
+      - SNAPSHOT_URL=https://snapshots.lbry.com/hub/hub_snapshot_1251827.tar
     command:  # for full options, see `scribe --help`
       - "--daemon_url=http://lbry:lbry@127.0.0.1:9245"
       - "--max_query_workers=2"
       # - "--cache_all_tx_hashes"  # uncomment to keep an index of all tx hashes in memory. This uses lots (10+g) of memory but substantially improves performance.
       - "--index_address_statuses"
+
+
   scribe_elastic_sync:
     depends_on:
       - es01
@@ -46,12 +83,14 @@ services:
       - "--elastic_port=9200"                 # elasticsearch port
       - "--elastic_notifier_host=127.0.0.1"   # address for the elastic sync notifier to connect to
       - "--elastic_notifier_port=19080"
+
+
   herald:
     depends_on:
       - lbcd
+      - es01
       - scribe_elastic_sync
       - scribe
-      - es01
     image: lbry/hub:${SCRIBE_TAG:-master}
     restart: always
     network_mode: host
@@ -76,35 +115,4 @@ services:
       # - "--elastic_notifier_port=19080"
       # - "--max_sessions=100000              # uncomment to increase the maximum number of electrum connections, defaults to 1000
       # - "--allow_lan_udp"                   # uncomment to reply to clients on the local network
-  es01:
-    image: docker.elastic.co/elasticsearch/elasticsearch:7.16.0
-    container_name: es01
-    environment:
-      - node.name=es01
-      - discovery.type=single-node
-      - indices.query.bool.max_clause_count=8192
-      - bootstrap.memory_lock=true
-      - "ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true -Xms8g -Xmx8g"  # no more than 32, remember to disable swap
-    ulimits:
-      memlock:
-        soft: -1
-        hard: -1
-    volumes:
-      - "es01:/usr/share/elasticsearch/data"
-    ports:
-      - "127.0.0.1:9200:9200"
-  lbcd:
-    image: lbry/lbcd:latest
-    restart: always
-    network_mode: host
-    command:
-      - "--notls"
-      - "--listen=0.0.0.0:9246"
-      - "--rpclisten=127.0.0.1:9245"
-      - "--rpcuser=lbry"
-      - "--rpcpass=lbry"
-    volumes:
-      - "lbry_lbcd:/root/.lbcd"
-    ports:
-      - "9246:9246"   # p2p
 ```
