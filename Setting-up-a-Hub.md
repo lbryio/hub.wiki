@@ -49,7 +49,7 @@ docker volume create --driver local --opt type=none --opt device=/home/lbry/dock
 ## download lbcd snapshot
 
 ```
-sudo apt install zstd
+sudo apt install -y zstd
 cd /home/lbry/docker-volumes/lbcd
 wget -c https://snapshots.lbry.com/blockchain/lbcd_snapshot_1238238_v0.22.116_2022-10-07.tar.zst -O - | tar --zstd -x
 sudo chown -R 999:999 .
