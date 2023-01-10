@@ -80,7 +80,7 @@ wait for it to sync fully (how will they know?)
 
 ```
 cd /home/lbry/docker-volumes/lbcd
-wget -c https://snapshots.lbry.com/hub/block_1256013/lbry-rocksdb.tar -O - | tar -x
+wget -c https://snapshots.lbry.com/hub/block_1288882/lbry-rocksdb.tar -O - | tar -x
 sudo chown -R 999:999 .
 cd ~
 ```
