@@ -41,7 +41,7 @@ sudo systemctl enable containerd.service
 
 ```
 mkdir -p /home/lbry/docker-volumes/lbcd /home/lbry/docker-volumes/rocksdb
-sudo chown -R 999:999 /home/lbry/docker-volumes
+sudo chown 999:999 /home/lbry/docker-volumes
 docker volume create --driver local --opt type=none --opt device=/home/lbry/docker-volumes/lbcd --opt o=bind lbry_lbcd
 docker volume create --driver local --opt type=none --opt device=/home/lbry/docker-volumes/rocksdb --opt o=bind lbry_rocksdb
 ```
