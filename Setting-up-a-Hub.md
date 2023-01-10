@@ -79,7 +79,7 @@ wait for it to sync fully (how will they know?)
 ### download scribe snapshot
 
 ```bash
-cd /home/lbry/docker-volumes/lbcd
+cd /home/lbry/docker-volumes/rocksdb
 wget -c https://snapshots.lbry.com/hub/block_1288882/lbry-rocksdb.tar -O - | tar -x
 sudo chown -R 999:999 .
 cd ~
