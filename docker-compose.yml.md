@@ -24,6 +24,7 @@ services:
     ports:
       - "9246:9246"   # p2p
 
+
   es01:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.16.0
     container_name: es01
