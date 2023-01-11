@@ -2,7 +2,7 @@
 
 ### create a VPS
 
-We recommend a server running Ubuntu 20.04 LTS with 16 vCPU, 32G RAM, and a 500GB SSD drive. As a benchmark, on Jan 2023 this setup costs about $100 a month and uses about 380 gigs of disk space.
+We recommend a server running Ubuntu 20.04 LTS with 16 vCPU, 32G RAM, and a 500GB SSD drive. As a benchmark, on Jan 2023 this setup costs about $100 a month and uses about 400GB of disk space.
 
 For the setup below we used a `c5.4xlarge` AWS instance, but we've also used this same setup on OVH servers. Most providers should work. 
 
