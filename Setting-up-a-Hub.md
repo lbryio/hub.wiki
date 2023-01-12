@@ -153,7 +153,7 @@ open the following ports in your firewall
 
 Congratulations! You have a full hub up and running. Now you can add your hub's IP or hostname to the `lbryum_servers` config in the LBRY Desktop app, and connect to it.
 
-To check how many connections you have total, run `curl -s localhost:2112/metrics | grep session_count`. 
+To check how many connections you have of each version, run `curl -s localhost:2112/metrics | grep session_count`. To get a total across all the versions, use `curl -s localhost:2112/metrics | grep session_count | grep -v '#' | cut -d' ' -f2- | paste -sd+ | bc -l`
 
 ## Monitoring
 
