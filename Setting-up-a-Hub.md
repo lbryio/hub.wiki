@@ -120,7 +120,7 @@ docker compose up -d es01
 
 you can check the loading progress by running `curl localhost:9200/claims/_count`
 
-once the count stops going up, start elastic sync
+### once the count stops going up, start elastic sync
 
 ```bash
 docker compose up -d scribe_elastic_sync
