@@ -56,7 +56,7 @@ docker volume create --driver local --opt type=none --opt device=/home/lbry/dock
 ```bash
 sudo apt install -y zstd
 cd /home/lbry/docker-volumes/lbcd
-wget -c https://snapshots.lbry.com/blockchain/lbcd_snapshot_1238238_v0.22.116_2022-10-07.tar.zst -O - | tar --zstd -x
+wget -c https://snapshots.lbry.com/blockchain/lbcd_snapshot_1269305_v0.22.119_2022-12-03.tar.zst -O - | tar --zstd -x
 sudo chown -R 999:999 .
 cd ~
 ```
@@ -147,7 +147,7 @@ open the following ports in your firewall
 - `22` for ssh
 - `9246` for lbcd
 - `50001` for herald
-- `2113` and `2113` for prometheus (if you want external monitoring)
+- `2112` and `2113` for prometheus (if you want external monitoring)
 
 ## Monitoring
 
