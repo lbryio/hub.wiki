@@ -60,6 +60,7 @@ services:
       - "--daemon_url=http://lbry:lbry@127.0.0.1:9245"
       - "--max_query_workers=2"
       - "--index_address_statuses"
+      - "--db_disable_integrity_checks"
       - "--db_max_open_files=32"
 
 
