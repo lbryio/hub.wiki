@@ -156,10 +156,10 @@ Congratulations! You have a full hub up and running. Now you can add your hub's 
 To check how many clients are connected to your hub, use:
 
 ```bash
-# number of connected clients, grouped by client version
+# count the number of connected clients, grouped by client version
 curl -s localhost:2112/metrics | grep session_count
-# total number of clients across all versions
-curl -s localhost:2112/metrics | grep session_count | grep -v '#' | cut -d' ' -f2- | paste -sd+ | bc -l`
+# count the total number of clients across all versions
+curl -s localhost:2112/metrics | grep session_count | grep -v '#' | cut -d' ' -f2- | paste -sd+ | bc -l
 ```
 
 ## Monitoring
